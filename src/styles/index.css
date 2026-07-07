@@ -1029,8 +1029,8 @@ button:disabled {
     grid-template-columns: 1fr;
     height: auto;
     min-height: auto;
-    gap: 18px;
-    padding: 22px 0 34px;
+    gap: 14px;
+    padding: 18px 0 30px;
   }
 
   .hero-section,
@@ -1080,8 +1080,8 @@ button:disabled {
     max-width: 100%;
     height: auto;
     max-height: none;
-    overflow: visible;
-    border-radius: 20px;
+    overflow: hidden;
+    border-radius: 24px;
   }
 
   .quote-card-content,
@@ -1121,8 +1121,10 @@ button:disabled {
 
   .quote-card-header {
     grid-template-columns: 1fr;
-    min-height: 92px;
-    padding: 18px 20px;
+    min-height: 86px;
+    padding: 16px 20px;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
   }
 
   .quote-title-wrap {
@@ -1141,7 +1143,7 @@ button:disabled {
   }
 
   .quote-card-header h2 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .quote-title-wrap p {
