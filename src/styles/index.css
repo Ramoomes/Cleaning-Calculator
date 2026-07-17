@@ -67,6 +67,7 @@ button:disabled {
 .quote-card button,
 .success-card button,
 .hero-actions a,
+.hero-actions button,
 .main-nav a,
 .header-icons span,
 .quote-card-header,
@@ -226,6 +227,43 @@ button:disabled {
   justify-content: center;
   gap: 18px;
   margin-top: 34px;
+}
+
+.quote-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 11, 20, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.quote-modal-panel {
+  position: relative;
+  padding-top: 44px;
+}
+
+.quote-modal-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(6, 21, 36, 0.88);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.quote-modal-close:hover {
+  background: #156eea;
 }
 
 .primary-button,
@@ -1063,7 +1101,8 @@ button:disabled {
   }
 
   .hero-actions {
-    display: none;
+    display: flex;
+    margin-top: 22px;
   }
 
   .form-column {
@@ -1117,6 +1156,48 @@ button:disabled {
 
   .hero-subtitle {
     font-size: 16px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quote-modal {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .quote-modal-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-top: 44px;
+    background: #061524;
+  }
+
+  .quote-modal-close {
+    top: 4px;
+    right: 8px;
+  }
+
+  .quote-modal .quote-card,
+  .quote-modal .success-card {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100dvh - 44px);
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .quote-modal .quote-card-content,
+  .quote-modal .success-card-content {
+    overflow-y: auto;
+  }
+
+  .quote-modal .quick-start-body {
+    justify-content: flex-start;
   }
 
   .quote-card-header {

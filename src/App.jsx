@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import QuoteForm from "./components/QuoteForm";
 import SuccessScreen from "./components/SuccessScreen";
 import { calculateEstimate } from "./utils/calculateEstimate";
@@ -23,7 +23,25 @@ export const initialFormData = {
 export default function App() {
   const [formData, setFormData] = useState(initialFormData);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const estimate = useMemo(() => calculateEstimate(formData), [formData]);
+
+  useEffect(() => {
+    if (!isQuoteModalOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsQuoteModalOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isQuoteModalOpen]);
 
   function startNewQuote() {
     setFormData(initialFormData);
@@ -68,7 +86,13 @@ export default function App() {
               </p>
 
               <div className="hero-actions">
-                <a className="primary-button" href="#quote">Get a Quick Quote</a>
+                <button
+                  className="primary-button"
+                  type="button"
+                  onClick={() => setIsQuoteModalOpen(true)}
+                >
+                  Get a Quick Quote
+                </button>
                 <a className="hero-secondary-button" href="#quote">Request a Cleaning</a>
               </div>
             </div>
@@ -93,6 +117,51 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {isQuoteModalOpen ? (
+        <div
+          className="quote-modal"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsQuoteModalOpen(false);
+          }}
+        >
+          <section
+            className="quote-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Quick Quote"
+          >
+            <button
+              className="quote-modal-close"
+              type="button"
+              aria-label="Close quote form"
+              autoFocus
+              onClick={() => setIsQuoteModalOpen(false)}
+            >
+              ×
+            </button>
+            {isSubmitted ? (
+              <SuccessScreen
+                formData={formData}
+                estimate={estimate}
+                onStartNewQuote={startNewQuote}
+                onBackToOverview={() => {
+                  backToOverview();
+                  setIsQuoteModalOpen(false);
+                }}
+              />
+            ) : (
+              <QuoteForm
+                formData={formData}
+                setFormData={setFormData}
+                estimate={estimate}
+                onSubmit={() => setIsSubmitted(true)}
+              />
+            )}
+          </section>
+        </div>
+      ) : null}
     </main>
   );
 }
