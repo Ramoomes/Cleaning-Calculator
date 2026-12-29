@@ -43,3 +43,7 @@ npm run build
 ## Demo notice
 
 This is a demonstration project created for a developer portfolio. It does not provide live scheduling, payment processing, or confirmed bookings. Prices are estimates, submissions are simulated in the browser, and the displayed business content is demo material.
+
+## Asset library for maintainers
+
+Authorized project maintainers should consult the [Echo Unified Asset Library](https://github.com/Ramoomes/Echo/tree/feature/unified-asset-library/asset-library) (private; project filter: `Cleaning-Calculator`) before creating new reusable design material. This catalogue distinguishes verified storage from design approval. Existing build assets remain in this repository; private Drive identifiers are never published here.
