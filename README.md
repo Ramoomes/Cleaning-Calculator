@@ -46,4 +46,4 @@ This is a demonstration project created for a developer portfolio. It does not p
 
 ## Asset library for maintainers
 
-Authorized project maintainers should consult the [Echo Unified Asset Library](https://github.com/Ramoomes/Echo/tree/feature/unified-asset-library/asset-library) (private; project filter: `Cleaning-Calculator`) before creating new reusable design material. This catalogue distinguishes verified storage from design approval. Existing build assets remain in this repository; private Drive identifiers are never published here.
+Authorized project maintainers should consult the [Echo Unified Asset Library](https://github.com/Ramoomes/Echo/tree/main/asset-library) (private; project filter: `Cleaning-Calculator`) before creating new reusable design material. This catalogue distinguishes verified storage from design approval. Existing build assets remain in this repository; private Drive identifiers are never published here.
